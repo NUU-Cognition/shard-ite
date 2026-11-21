@@ -5,7 +5,10 @@ orb:
   - "@v1/nuucognition/session/ccaed053-844a-48bd-966a-41a2e32d6412#flint/nuu-flint"
   - "@v1/nuucognition/session/c486136a-df4f-4481-826f-ab4c7dcfc657#flint/nuu-flint"
   - "@v1/nuucognition/session/cb2fbb61-6a9d-4cc8-aa5c-7588d998e369#flint/nuu-flint"
-orbh-fleet: steel-map-refresh-1104
+  - "@v1/nuucognition/session/f0af5aeb-4ff5-4424-aefb-a4176b6b5a3b#flint/nuu-flint"
+orbh-fleet:
+  - steel-map-refresh-1104
+  - flint-cleanup-1122
 ---
 
 # Knowledge: Programs and the Main Map
@@ -26,7 +29,7 @@ Read this file before you write a root note, a part, a map change, a type, or a 
 | `types` | The type names that the program uses, for example `[Goal, Milestone, Risk]` |
 | `from-template` | The id of the template that made the program. History only: nothing decides with it. |
 | `main-map` | Optional: `max-children`, `coverage-ignore`, and `card-face` (see The Main Map) |
-| `codebase`, `product-root` | Optional, for each template: the codebase of the program, and the folder of the product in it. `codebase` gives the program its file coverage and the `code-refs` of its parts. |
+| `codebase`, `product-root` | Optional, for each template: the codebase of the program, and the folder of the product in it. `codebase` is a plain name, as `flint references` lists it (for example `"flint"`): a reference or a workspace repo, not a link. ITE gets its path from the references and the workspace repos of the Flint. `codebase` gives the program its file coverage and the `code-refs` of its parts. |
 | `template`, `authors`, `orb` | The Flint conventions. `orb` holds the `by` address of `flint address me`. An old note keeps `orbh-sessions`: never remove it, and add no new item to it. |
 
 A root note can have more keys and a fenced block of a later module. Keep each key and each block that this file does not name: a later module reads them.
@@ -83,7 +86,7 @@ The rules of the read:
 5. **The text.** The body below the H1, up to the first heading `## For a developer`. The H1 is for a person; no code reads it.
 6. **The title.** The file name after the `(<Type>)` word, with no number at its start: a number there reads as the number of an artifact, as in `(Task) 1099 ...`. Start a title with a word: "A full hall and 30 new members", not "80 guests".
 7. **No status of the ITE.** The engine reads no `status` of a part. Do not write `status: active`. A note of a type with a status of its own (a Task, a Milestone with the field `status`) keeps its status.
-8. **The sources.** `sources` lists the notes and the pages that a part comes from (wikilinks or URLs). In a program with `codebase`, `code-refs` lists the code of the part: a file, a small folder (ends with `/`), a symbol (`path#Name`), or a path of another codebase (`@<Codebase name>/<path>`). Each path must exist.
+8. **The sources.** `sources` lists the notes and the pages that a part comes from (wikilinks or URLs). In a program with `codebase`, `code-refs` lists the code of the part: a file, a small folder (ends with `/`), a symbol (`path#Name`), or a path of another codebase (`@<Codebase name>/<path>`, with a name that `flint references` lists). Each path must exist.
 9. **Keys of a later module.** A part can have more keys of a later module. Keep each key that this file does not name. With the default setting, each part shows as a plain card of its type.
 
 **One writer of the structure.** Each change of the tree (add, move, rename, merge, remove, a change of type) is a map change. A person's hand change applies at once, with Undo. `flint ite part add` and `part remove` make a map change: a person's change applies at once. An agent's change is a proposal, or, with `--apply` in the mode `direct` ([[init-ite#The Two Modes]]), it applies at once. `flint ite part set` changes only the prose and the fields that are not structure: it refuses `title`, `kind`, and `parent`. A person's `part set` and `flint ite link` write at once; an agent's `part set` and `link` each make one map change (`edit`): a person applies it, or, in the mode `direct`, the agent's `--apply` applies it at once.

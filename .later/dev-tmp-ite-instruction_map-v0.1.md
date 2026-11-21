@@ -1,5 +1,9 @@
 ---
 description: "An instruction map: Steel/Programs/<Program>/Processes/<id>/map.md (format steel-flow/1), the nodes of a large process in order (step, decision, wait, parallel, join, sub-map), native, blended, or external, with a complete example"
+orb:
+  - "@v1/nuucognition/session/f0af5aeb-4ff5-4424-aefb-a4176b6b5a3b#flint/nuu-flint"
+orbh-fleet:
+  - flint-cleanup-1122
 ---
 
 # Filename: Steel/Programs/[Program]/Processes/[id]/map.md
@@ -64,7 +68,7 @@ description: "An instruction map: Steel/Programs/<Program>/Processes/<id>/map.md
 
   THE HASH: the sha256 of the bytes of the source file. The file of a ref "[[<name>]]" is the Mesh note with that
   name, else the shard file with that name (for example Shards/<Shard>/workflows/<name>.md). The file of a path
-  "@<Codebase>/<path>" is <path> in the folder that flint resolve codebase "<Codebase>" prints. Get the hash with:
+  "@<Codebase>/<path>" is <path> in the folder of "<Codebase>" in flint references --json (its path). Get the hash with:
     shasum -a 256 "<file>" | cut -d" " -f1
   and paste the 64 hex characters. A command has no hash: it is not a mirror.
 

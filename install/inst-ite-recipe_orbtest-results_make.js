@@ -14,7 +14,7 @@ const out = (line) => console.log(JSON.stringify(line));
 
 function main() {
   if (PRODUCT_ROOT === '') {
-    out({ log: 'The program has no product root: its root note names no codebase, or this machine does not fulfill the codebase (flint fulfill codebase "<name>" <path>).' });
+    out({ log: 'The program has no product root: its root note names no codebase, or this machine does not fulfill the codebase (flint references fulfill "<name>" <path>).' });
     process.exitCode = 1;
     return;
   }

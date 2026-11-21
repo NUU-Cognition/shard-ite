@@ -3,6 +3,9 @@ description: "The reference of the ITE for the main map: each term with its mean
 orb:
   - "@v1/nuucognition/session/ccaed053-844a-48bd-966a-41a2e32d6412#flint/nuu-flint"
   - "@v1/nuucognition/session/cb2fbb61-6a9d-4cc8-aa5c-7588d998e369#flint/nuu-flint"
+  - "@v1/nuucognition/session/f0af5aeb-4ff5-4424-aefb-a4176b6b5a3b#flint/nuu-flint"
+orbh-fleet:
+  - flint-cleanup-1122
 ---
 
 # Knowledge: The Reference of the ITE
@@ -46,7 +49,7 @@ One term has one meaning. Use these terms in each file and each result.
 | Layer | A part with children that shows as one card. A person enters it to see its parts. |
 | Card | One part on the canvas. With no saved size, a plain card is 208 × 48, and the card of a layer is 320 × 240. |
 | Coverage | How much of the codebase the parts cover: the files of a program with `codebase` on its root note. |
-| Codebase | The field `codebase` of the root note: the code of the program. It gives the file coverage and the `code-refs`. |
+| Codebase | The field `codebase` of the root note: the plain name of the code of the program (`flint references`). It gives the file coverage and the `code-refs`. |
 | Code-ref | One entry of `code-refs` of a part: a folder, a file, a symbol, a line range, or a path of another codebase. |
 | Sources | The notes, the pages, or the code that a part comes from. |
 | Map change | A list of operations on the tree (`add`, `move`, `split`, `merge`, `rename`, `remove`, `edit`) in one file of `Proposals/`. In the mode `proposal`, an agent proposes it and a person applies it. In the mode `direct`, an agent applies its own change with `--apply`. |
@@ -109,7 +112,7 @@ The folder `Steel/Programs/<Name>/` can hold more folders of a later module. Kee
 
 A folder is for a person: the identity of a part is its `id`, and its membership is its `parent` chain. A part can live anywhere in the Mesh. A Task or a Person can be a part: its `parent` names a part of the program. Each note has one home: another program links to it with a connection, and does not contain it.
 
-**The root note gives the program, not the folder.** The ITE finds each program by its form: each Mesh note with `format: steel-program/1` is a root note. The name of the program is the file stem with no first `(<Type words>) ` prefix: `(Program) Club Launch Night` gives `Club Launch Night`, and a root note `(Product) Flint` gives `Flint`. A new part goes to `Map/` in the folder of the root note, with the name `<stem of the root note> . (<Type>) <Title>.md`. Two root notes with one name give the finding `format` on both, and neither loads.
+**The root note gives the program, not the folder.** The ITE finds each program by its form: each Mesh note with `format: steel-program/1` is a root note. The name of the program is the file stem with no first `(<Type words>) ` prefix: `(Program) Club Launch Night` gives `Club Launch Night`, and a root note `(Product) Flint` gives `Flint`. A new part goes to `Map/` in the folder of the root note, with the name `<stem of the root note> . (<Type>) <Title>.md`. Two root notes with one name give the finding `format` on both, and neither loads. A root note in the section Archive (`Mesh/Sections/(Section) Archive/`, which holds the old archive files of a Flint) is not a program: the ITE does not find it. To archive a program, a person runs `flint ite archive`: the program keeps its folder and gets `status: archived`.
 
 ## The Layout of a Map Change
 
@@ -187,7 +190,7 @@ The server gives the same image for a change that waits: `GET /api/ite/programs/
 | `flint ite modules [--json]` | Each module of the ITE, its title, and whether it is on in this Flint | Nothing |
 | `flint ite modules on\|off <id>` | Turns one module on or off. A person only: an agent gets the code `forbidden` (exit 1). | `flint.toml` |
 | `flint ite rename <program> <name> [--base-hash <hash>]` | Renames a program and its files, and updates each wikilink in the Mesh. A person only. | The program, the wikilinks |
-| `flint ite archive <program> [--base-hash <hash>]` | Moves a program to `Mesh/Archive/Programs`. Deletes no file. A person only. | The program folder |
+| `flint ite archive <program> [--base-hash <hash>]` | Sets `status: archived` on the program file. No file moves, and no file is deleted. `status: active` gives the program back. A person only. | The program file |
 
 The one-operation verbs `map move|split|merge|rename`, `part add`, and `plan realize` take `--at <x>,<y>` or `--near <part> [--side right|below]` for the part that they make or move, and `--layout <file|->` for each other part. `--dry-run` on `map change propose` plans the change and writes nothing.
 

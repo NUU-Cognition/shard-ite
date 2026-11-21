@@ -1,5 +1,9 @@
 ---
 description: "A process of a program: Steel/Programs/<Program>/Processes/<id>/process.md (format steel-process/1), everything that executes (a check, a maker, a keeper, or a worker), by code, an agent, or a person, with its recipe, its computed jobs, the three trigger kinds and the event kinds, its authority, and a complete example of each form, with a worker that repairs a failed claim"
+orb:
+  - "@v1/nuucognition/session/f0af5aeb-4ff5-4424-aefb-a4176b6b5a3b#flint/nuu-flint"
+orbh-fleet:
+  - flint-cleanup-1122
 ---
 
 # Filename: Steel/Programs/[Program]/Processes/[id]/process.md
@@ -100,7 +104,7 @@ description: "A process of a program: Steel/Programs/<Program>/Processes/<id>/pr
     gone: a source with it has a problem.
     THE HASH: the sha256 of the bytes of the source file. The file of a ref "[[<name>]]" is the Mesh note with that
     name, else the shard file with that name (for example Shards/<Shard>/workflows/<name>.md). The file of a path
-    "@<Codebase>/<path>" is <path> in the folder that flint resolve codebase "<Codebase>" prints. Get the hash with:
+    "@<Codebase>/<path>" is <path> in the folder of "<Codebase>" in flint references --json (its path). Get the hash with:
       shasum -a 256 "<file>" | cut -d" " -f1
     and paste the 64 hex characters. A command has no hash: it is not a mirror.
 
@@ -184,8 +188,12 @@ The file `index.js` in the same folder:
 
 ```js
 const { execFileSync } = require('node:child_process');
-// The path of the checkout is the first line of `flint resolve codebase flint`.
-const repo = execFileSync('flint', ['resolve', 'codebase', 'flint'], { encoding: 'utf8' }).split('\n')[0].trim();
+// The path of the checkout is the path of `flint` in `flint references --json`: a fulfilled reference, else a workspace repo.
+const listing = JSON.parse(execFileSync('flint', ['references', '--json'], { encoding: 'utf8' }));
+const hit = [...listing.references.filter((r) => r.fulfilled && r.exists), ...listing.repositories.filter((r) => r.exists)]
+  .find((r) => r.name.toLowerCase() === 'flint');
+if (!hit) throw new Error('flint has no path on this machine. Run: flint references');
+const repo = hit.path;
 execFileSync('git', ['-C', repo, 'fetch', 'origin'], { stdio: 'inherit' });
 console.log(JSON.stringify({ output: { fetched: true } }));
 ```

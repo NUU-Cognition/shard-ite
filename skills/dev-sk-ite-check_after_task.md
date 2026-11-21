@@ -3,6 +3,9 @@ description: "At the end of a product task: find the parts of the main map whose
 orb:
   - "@v1/nuucognition/session/ccaed053-844a-48bd-966a-41a2e32d6412#flint/nuu-flint"
   - "@v1/nuucognition/session/cb2fbb61-6a9d-4cc8-aa5c-7588d998e369#flint/nuu-flint"
+  - "@v1/nuucognition/session/f0af5aeb-4ff5-4424-aefb-a4176b6b5a3b#flint/nuu-flint"
+orbh-fleet:
+  - flint-cleanup-1122
 ---
 
 > [!important] THIS FILE IS AN INSTRUCTION. WHEN REFERENCED IT IS MEANT TO BE TAKEN AS AN ACTION.
@@ -21,11 +24,11 @@ A product task changes code. A part of the main map that names that code in its 
 
 # When to Run It
 
-Run the skill after the WIP commits, when the commits are in the checkout of the codebase path (the first line of `flint resolve codebase <name>`). When the task committed on a worktree branch, run it after the landing. When the session that ends the task does not land, it writes the line `ITE: run sk-ite-check_after_task after the landing` in its result.
+Run the skill after the WIP commits, when the commits are in the checkout of the codebase path (the `path` of `<name>` in `flint references --json` (the reference of that name when it is fulfilled and its path exists, else the workspace repo of that name)). When the task committed on a worktree branch, run it after the landing. When the session that ends the task does not land, it writes the line `ITE: run sk-ite-check_after_task after the landing` in its result.
 
 # Actions
 
-1. **List the changed files.** For each repository of `git-repos`, resolve the codebase path: the first line of `flint resolve codebase <name>`. For each SHA of `wip-commits` of that repository, list its files: `git -C "<codebase path>" show --name-only --format= <sha>`. Remove the duplicates. When the task has no `wip-commits`, use the files that the work changed. Make each path absolute: join the codebase path and the file.
+1. **List the changed files.** For each repository of `git-repos` (a plain name, for example `"flint"`), resolve the codebase path: the `path` of `<name>` in `flint references --json` (the reference of that name when it is fulfilled and its path exists, else the workspace repo of that name). For each SHA of `wip-commits` of that repository, list its files: `git -C "<codebase path>" show --name-only --format= <sha>`. Remove the duplicates. When the task has no `wip-commits`, use the files that the work changed. Make each path absolute: join the codebase path and the file.
 2. **Find the parts.**
 
    ```bash

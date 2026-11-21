@@ -1,5 +1,15 @@
 # ITE Releases
 
+## Release 0.8.0
+
+The field `codebase` of a root note holds a plain name, and the Archive is a section (NUU Flint Task 1362).
+
+- `codebase` of a root note, `git-repos` of a task, and the `@<name>/` of a code ref hold a plain name, as `flint references` lists it (for example `"flint"`): a reference (a path on this machine) or a workspace repo (`Workspace/Repos/<name>/`). It is not a link to a Metadata note (`[[rf-cb-…]]`). The compare of a name ignores case. The path is the `path` of that name in `flint references --json`. The text of `knw-ite-programs`, `knw-ite-reference`, `tmp-ite-program`, `sk-ite-check_after_task`, the template `software`, the recipe `keep-map-true`, and the recipe `orbtest-results` (its `make.js` names `flint references fulfill`) says this. `flint resolve codebase`, `flint reference`, and `flint fulfill` are removed from the text.
+- `flint ite archive` sets `status: archived` on the program file, and moves no file (`knw-ite-reference`). A root note in the section Archive (`Mesh/Sections/(Section) Archive/`) is not a program: the ITE does not find it, as it did not find a root note below `Mesh/Archive/`.
+- The text of the later modules (`.later/`: `knw-ite-software`, `wkfl-ite-review`, `tmp-ite-process`, and `tmp-ite-instruction_map`) uses the plain name and `flint references --json` too.
+- No shard migration step. The Flint migration 0.7.0 to 0.8.0 (`flint migrate run`) changes each old link `[[rf-cb-…]]` and `[[rf-fl-…]]` of `codebase` and `git-repos` to a plain name.
+- This version needs a Flint CLI with Task 1362 (`flint references`, and the ITE reader of a plain codebase name). With an older CLI, `flint references` does not exist.
+
 ## Release 0.7.0
 
 The shard has two modes for an agent: `proposal` and `direct` (NUU Flint Task 1335). In the mode `direct`, an agent applies its own change to the main map at once, and the change keeps a record and a revert. The mode is a rule of the shard: the engine does not know it, and Steel has no switch for it.

@@ -1,5 +1,9 @@
 ---
 description: "Programs with a codebase: the field codebase, code-refs, Orbtest stories and criteria, the anchor of a step, the process views of a product, the Orbtest proof as a claim, the review as data and a claim, the claim of a source, the check after a task, and their findings and commands"
+orb:
+  - "@v1/nuucognition/session/f0af5aeb-4ff5-4424-aefb-a4176b6b5a3b#flint/nuu-flint"
+orbh-fleet:
+  - flint-cleanup-1122
 ---
 
 # Knowledge: Programs with a Codebase
@@ -26,12 +30,12 @@ The root note of a program with a codebase has two more fields:
 
 | Field | Value |
 |---|---|
-| `codebase` | A wikilink to a codebase marker: `"[[rf-cb-<slug>]]"`. The markers are in `Mesh/Metadata/References/Codebases/`. The `name` of the marker is the codebase name. `flint resolve codebase <name>` prints its path on this machine on the first line. Each `code-refs` path is relative to this path. |
+| `codebase` | The plain name of the codebase, as `flint references` lists it (for example `"flint"`): a reference (a path on this machine) or a workspace repo (`Workspace/Repos/<name>/`). It is not a link. The compare of a name ignores case. The path of the codebase on this machine is the `path` of `<name>` in `flint references --json` (the reference of that name when it is fulfilled and its path exists, else the workspace repo of that name). Each `code-refs` path is relative to this path. An old link `"[[rf-cb-<slug>]]"` is not read: `flint migrate run` changes it to the plain name. |
 | `product-root` | The folder that holds `orbtest/`, relative to the codebase. The value is `"."` when it is the codebase root (the default). The `--root` of each `flint orbtest` command is the codebase path joined with `product-root`. Write the field when `orbtest/` is in another folder of the codebase. |
 
 Each code run (a worker, a check, a maker) of a program gets three values from the root note: `STEEL_CODEBASE` (the absolute path of the codebase, or empty when there is none or it is not fulfilled on this machine), `STEEL_PRODUCT_ROOT` (`STEEL_CODEBASE` joined with `product-root`, or empty), `STEEL_PART_FILES` (a JSON object from each part id of `STEEL_PARTS` to the absolute path of its note), and `STEEL_PART_FIELDS` (a JSON object from each part id of `STEEL_PARTS` to the frontmatter of its note, as the engine parses it). A code check reads the fields of a part from `STEEL_PART_FIELDS`, not with its own parser.
 
-When the product has no codebase marker, the person adds the reference: `flint reference codebase "<Name>" <path>`, then `flint sync` (the sync writes the marker). When the marker exists but its path is not known on this machine, the person runs `flint fulfill codebase "<Name>" <path>`. `flint reference list` shows each codebase name and its state.
+When `flint references` does not list the codebase of the product, the person adds the reference: `flint references add "<name>" <path>`. When the name is declared but has no path on this machine, the person runs `flint references fulfill "<name>" <path>`. `flint references` shows each name and its state.
 
 ### The Grammar of `code-refs`
 
@@ -46,7 +50,7 @@ A part has `code-refs` in its frontmatter. A view node with a slug id has `code-
 ```
 
 - A path with no `@` is relative to the codebase of the program. Each path must exist: else the finding `code-ref-missing`.
-- `@<Codebase name>/<path>` names a path in another codebase of the Flint. The name after `@` is the `name` of its codebase marker (`flint reference list` shows the names), for example `@Steel/`. Use it when one part of the answer is in another repository.
+- `@<Codebase name>/<path>` names a path in another codebase of the Flint. The name after `@` is a name that `flint references` lists (a reference or a workspace repo), for example `@Steel/`. Use it when one part of the answer is in another repository.
 - A path that leaves the codebase (`../plates/...`, or an absolute path) gives `code-ref-missing`. Use `@<Codebase name>/<path>` in its place.
 - A symbol (`#Name`) is a name that the file declares: a function, a class, a type, or a constant. The check only looks for the name as a whole word in the file, so a symbol is a weak anchor. Prefer the file when the whole file holds the claim. Do not use a line range in an accepted view.
 - **Name files, not large folders.** A broad code-ref (a large folder such as `packages/flint/src/`) tells the person nothing. After a review, each change of a file in that folder also gives `review-due`. Name the one file or the small folder that holds the claim of the node.

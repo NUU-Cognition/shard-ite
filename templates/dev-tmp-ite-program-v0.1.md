@@ -3,6 +3,9 @@ description: "The root note of an ITE program (format steel-program/1): the fron
 orb:
   - "@v1/nuucognition/session/9f552ce0-0455-44ed-b8ec-d749c3ae9b2f#flint/nuu-orbh"
   - "@v1/nuucognition/session/ccaed053-844a-48bd-966a-41a2e32d6412#flint/nuu-flint"
+  - "@v1/nuucognition/session/f0af5aeb-4ff5-4424-aefb-a4176b6b5a3b#flint/nuu-flint"
+orbh-fleet:
+  - flint-cleanup-1122
 ---
 
 # Filename: Mesh/Programs/(Program) [Name]/(Program) [Name].md
@@ -37,7 +40,8 @@ orb:
     (title, sentence, or field:<key>: what each card shows under its title) only when the person asks for one
     (see The Main Map of knw-ite-programs).
   - codebase, product-root (optional, for each template): the codebase of the program, and the folder of the product
-    in it. codebase gives the file coverage and the code-refs of the parts, not the template name.
+    in it. codebase is a plain name, as flint references lists it (for example "flint"), not a link. codebase gives
+    the file coverage and the code-refs of the parts, not the template name.
   - template, authors, orb: the Flint conventions. authors is the person for whom you work. orb holds the by address
     of `flint address me` (quoted).
   - A root note can have more keys or a fenced block of a later module. Keep each key and each block that this

@@ -1,5 +1,9 @@
 ---
 description: "Review nodes of a program with a codebase against their code: compare the text of each node with the diff of its code and its stories after its last review, review the true nodes with the person, and change the others through a candidate or a map change; in a headless session, propose a candidate or a map change for the others, and return one steel-result/1 JSON value"
+orb:
+  - "@v1/nuucognition/session/f0af5aeb-4ff5-4424-aefb-a4176b6b5a3b#flint/nuu-flint"
+orbh-fleet:
+  - flint-cleanup-1122
 ---
 
 > [!important] THIS FILE IS AN INSTRUCTION. WHEN REFERENCED IT IS MEANT TO BE TAKEN AS AN ACTION.
@@ -36,7 +40,7 @@ The focus of this workflow: the nodes of the job.
 1. Set the focus: `flint ite focus <node ids>` ([[sk-ite-focus]]).
 2. List the references of the nodes. A part is its id. For a view, read it first: `flint ite view "<view id>" --json`, and take `view:<view id>#<node id>` for each node with a slug id that has `code-refs` or `stories`, and the part id for each node of a part. Then read the review of each node: `flint ite review "<program>" <ref>... --show --json` with these references. `--show` reads one part or one view node for each reference: it refuses a whole view (`view:<view id>`), which expands to the nodes of the view only for the write. It writes nothing. For each node it gives the state (`reviewed`, `review-due`, `anchor-unknown`, `never-reviewed`, or `null` when the node has no row and no finding), the row (`commit`, `at`, `by`, `commits`), the reasons, the changed files (at most 20, relative to the codebase; `@<Codebase>/<path>` for another codebase), the changed stories, and `codebase` (the absolute path of the codebase).
 3. Keep only the nodes that a review can cover: a part or a view node with a slug id that has `code-refs` or `stories`. Tell the person each other node and why (a node of a part has the review of its part; a node with no code and no stories has nothing to compare).
-4. The codebase path is the field `codebase` of the output of step 2. For a code-ref of another codebase, resolve its path: the first line of `flint resolve codebase <name>`. The product root of Orbtest is the codebase path joined with `product-root` of the root note.
+4. The codebase path is the field `codebase` of the output of step 2. For a code-ref of another codebase, resolve its path: the `path` of `<name>` in `flint references --json` (the reference of that name when it is fulfilled and its path exists, else the workspace repo of that name). The product root of Orbtest is the codebase path joined with `product-root` of the root note.
 5. Once you know the nodes and their states, progress to the next stage.
 
 > [!headless]
